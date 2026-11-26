@@ -110,7 +110,7 @@ export default function App() {
 						/>
 						<ExpenseList group={group} onChange={updateGroup} />
 					</div>
-					<BalancePanel group={group} />
+					<BalancePanel key={`balances-${formKey}`} group={group} onChange={updateGroup} />
 				</div>
 			</main>
 			<footer className="muted mt-10 text-xs">

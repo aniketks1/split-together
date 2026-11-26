@@ -11,13 +11,13 @@ export default function ResetGroup({ onReset, onClose }) {
 			ref={ref}
 			onCancel={onClose}
 			aria-labelledby="reset-title"
-			className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-6 text-[var(--ink)] backdrop:bg-black/50"
+			className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border border-(--line) bg-(--panel) p-6 text-(--ink) backdrop:bg-black/50"
 		>
 			<h2 id="reset-title" className="text-xl font-semibold">
 				Start a fresh ledger?
 			</h2>
 			<p className="muted mt-3 text-sm leading-6">
-				This removes every member and expense from this group. This cannot be
+				This removes every member, expense and recorded payment from this group. This cannot be
 				undone.
 			</p>
 			<div className="mt-6 flex justify-end gap-3">

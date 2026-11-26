@@ -35,7 +35,7 @@ export function addExpense(group, input) {
 	const amount = parseAmount(input.amount);
 	if (
 		!Number.isSafeInteger(
-			group.expenses.reduce((sum, e) => sum + e.amount, amount),
+			[...group.expenses, ...(group.payments || [])].reduce((sum, e) => sum + e.amount, amount),
 		)
 	)
 		throw new Error("The group total exceeds the supported amount.");
