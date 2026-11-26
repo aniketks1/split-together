@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import MemberPanel from './components/MemberPanel'
+import { emptyGroup } from './lib/group'
 import { initialTheme } from './lib/theme'
 
 function readTheme() {
@@ -8,6 +10,7 @@ function readTheme() {
 }
 
 export default function App() {
+  const [group, setGroup] = useState(emptyGroup)
   const [theme, setTheme] = useState(readTheme)
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
@@ -22,7 +25,7 @@ export default function App() {
       <p className="eyebrow">The group ledger</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Good times. Fair shares.</h1>
       <p className="muted mt-3 max-w-lg text-sm leading-6">Keep shared expenses in one place, and know exactly who owes what.</p>
-      <section className="panel mt-8"><h2 className="text-lg font-semibold">Your group</h2><p className="muted mt-2 text-sm">Start with the people sharing the bill.</p></section>
+      <MemberPanel group={group} onChange={setGroup} />
     </main>
     <footer className="muted mt-10 text-xs">Made for the things you share.</footer>
   </div>
