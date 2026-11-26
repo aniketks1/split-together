@@ -8,5 +8,6 @@ export function addMember(group, rawName) {
 }
 export function removeMember(group, id) {
   if (group.expenses.some(expense => expense.payer === id || Object.hasOwn(expense.shares, id))) throw new Error('Delete this member’s expenses before removing them.')
+  if (group.expenses.length && group.members.length <= 2) throw new Error('Keep at least two members while the group has expenses.')
   return { ...group, members: group.members.filter(member => member.id !== id) }
 }

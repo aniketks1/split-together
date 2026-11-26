@@ -16,3 +16,8 @@ test('payers and participants cannot be removed until expenses are deleted', () 
   assert.throws(() => removeMember({...group,expenses:[{payer:'a',shares:{b:100}}]}, 'a'), /expense/i)
   assert.throws(() => removeMember({...group,expenses:[{payer:'b',shares:{a:100}}]}, 'a'), /expense/i)
 })
+
+test('removing an unused member cannot leave an active ledger below two people', () => {
+  const active={members:[{id:'a',name:'A'},{id:'b',name:'B'}],expenses:[{payer:'a',shares:{a:100}}]}
+  assert.throws(()=>removeMember(active,'b'),/two/i)
+})

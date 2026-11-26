@@ -1,16 +1,41 @@
-# React + Vite
+# Split together
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive shared expense ledger built with React, Vite and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node.js 22.12+ (or a newer supported LTS).
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Manage 2–10 members with duplicate-name checks and safe removal.
+- Add equal-split expenses with exact rupee/paise validation.
+- Browse newest-first expenses, filter by member and delete entries.
+- See total paid, total share and net balance for every person.
+- Settle up with the globally minimum number of payments.
+- Save the group in localStorage and reset with confirmation.
+- Mobile layout, keyboard-friendly controls, and persistent light/dark themes.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Checks
+
+```sh
+npm test
+npm run lint
+npm run build
+npm run test:browser
+```
+
+Browser tests use Microsoft Edge via Playwright. Install Edge or change `channel` in `playwright.config.js` to an installed browser. Browser tests exercise the SRS example, persistence, theme switching, filtering, deletion, reset, and mobile overflow.
+
+## Calculation rules
+
+Money is stored as integer paise. Equal splits assign remainder paise in member order, ensuring shares always sum to the expense total. The settlement solver partitions nonzero balances into the largest possible number of zero-sum subsets. Each subset is settled with k-1 payments, achieving the global minimum. The exact subset search is practical for the 10-member limit.
+
+## Scope and limitations
+
+One group per browser storage context; no backend or multi-device sync. Storage errors are shown in the app. Reset is irreversible. Keep one tab open when editing a group: simultaneous tabs do not merge changes. Unequal splits, recording completed payments and deployment are optional SRS bonuses and are not implemented. Member filtering and mobile layout are included.

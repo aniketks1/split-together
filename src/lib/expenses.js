@@ -1,4 +1,10 @@
-export const money = value => new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',minimumFractionDigits:2}).format(value / 100)
+const currency = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',minimumFractionDigits:2})
+export function money(value) {
+  if (!Number.isSafeInteger(value)) return '—'
+  const paise = BigInt(Math.abs(value))
+  const formatted = currency.formatToParts(paise / 100n).map(part => part.type === 'fraction' ? String(paise % 100n).padStart(2,'0') : part.value).join('')
+  return value < 0 ? `-${formatted}` : formatted
+}
 export function parseAmount(raw) {
   const text = String(raw).trim()
   if (!/^\d+(\.\d{1,2})?$/.test(text)) throw new Error('Enter a positive amount with at most 2 decimal places.')

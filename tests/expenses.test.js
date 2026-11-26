@@ -18,3 +18,9 @@ test('invalid expenses cannot enter the ledger', () => {
   for (const change of [{title:' '},{payer:'missing'},{participants:[]},{participants:['missing']},{participants:['a','a']}]) assert.throws(() => addExpense(group,{...input,...change}))
   assert.throws(() => addExpense({...group,members:[group.members[0]]}, {...input,participants:['a']}),/two/i)
 })
+
+test('formatting preserves paise for every supported integer amount', async () => {
+  const {money}=await import('../src/lib/expenses.js')
+  assert.ok(money(9007199254740991).endsWith('.91'))
+  assert.ok(money(7036874417766401).endsWith('.01'))
+})
