@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import ExpenseForm from './components/ExpenseForm'
+import ExpenseList from './components/ExpenseList'
 import MemberPanel from './components/MemberPanel'
 import { emptyGroup } from './lib/group'
 import { initialTheme } from './lib/theme'
@@ -26,6 +28,7 @@ export default function App() {
       <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Good times. Fair shares.</h1>
       <p className="muted mt-3 max-w-lg text-sm leading-6">Keep shared expenses in one place, and know exactly who owes what.</p>
       <MemberPanel group={group} onChange={setGroup} />
+      <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_1.15fr]"><ExpenseForm group={group} onChange={setGroup} /><ExpenseList group={group} onChange={setGroup} /></div>
     </main>
     <footer className="muted mt-10 text-xs">Made for the things you share.</footer>
   </div>
