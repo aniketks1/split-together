@@ -17,8 +17,8 @@ export default function ResetGroup({ onReset, onClose }) {
 				Start a fresh ledger?
 			</h2>
 			<p className="muted mt-3 text-sm leading-6">
-				This removes every member, expense and recorded payment from this group. This cannot be
-				undone.
+				This removes every member, expense and recorded payment from this group.
+				This cannot be undone.
 			</p>
 			<div className="mt-6 flex justify-end gap-3">
 				<button autoFocus className="secondary" onClick={onClose}>

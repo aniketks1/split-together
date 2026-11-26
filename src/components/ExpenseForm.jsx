@@ -5,7 +5,7 @@ export default function ExpenseForm({ group, onChange }) {
 	const [amount, setAmount] = useState("");
 	const [payer, setPayer] = useState("");
 	const [excluded, setExcluded] = useState([]);
-	const [splitMode, setSplitMode] = useState('equal');
+	const [splitMode, setSplitMode] = useState("equal");
 	const [allocations, setAllocations] = useState({});
 	const [error, setError] = useState("");
 	const [status, setStatus] = useState("");
@@ -96,7 +96,25 @@ export default function ExpenseForm({ group, onChange }) {
 							</select>
 						</div>
 					</div>
-					<div><label className="label" htmlFor="split-mode">Split method</label><select id="split-mode" className="field" value={splitMode} onChange={e => { setSplitMode(e.target.value); setAllocations({}); setError(''); }}><option value="equal">Equally</option><option value="exact">Exact amounts</option><option value="percentage">Percentages</option></select></div>
+					<div>
+						<label className="label" htmlFor="split-mode">
+							Split method
+						</label>
+						<select
+							id="split-mode"
+							className="field"
+							value={splitMode}
+							onChange={(e) => {
+								setSplitMode(e.target.value);
+								setAllocations({});
+								setError("");
+							}}
+						>
+							<option value="equal">Equally</option>
+							<option value="exact">Exact amounts</option>
+							<option value="percentage">Percentages</option>
+						</select>
+					</div>
 					<fieldset>
 						<legend className="label">Split between</legend>
 						<div className="flex flex-wrap gap-2">
@@ -122,14 +140,49 @@ export default function ExpenseForm({ group, onChange }) {
 							))}
 						</div>
 					</fieldset>
-					{splitMode !== 'equal' && <div className="space-y-3">{participants.map(m => <div key={m.id} className="grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-3"><label className="break-words text-sm" htmlFor={`share-${m.id}`}>{m.name} {splitMode === 'exact' ? '(₹)' : '(%)'}</label><input id={`share-${m.id}`} className="field tabular-nums" inputMode="decimal" placeholder="0.00" value={allocations[m.id] ?? ''} onChange={e => setAllocations({...allocations,[m.id]:e.target.value})} /></div>)}<p className="muted text-xs">{splitMode === 'exact' ? 'Enter each person’s share. Amounts must match the expense total.' : 'Percentages must total 100%. Extra paise go to the largest fractional shares.'}</p></div>}
-					{splitMode === 'equal' && Number(amount) > 0 && participants.length > 0 && (
-						<p className="muted text-xs">
-							About{" "}
-							{money(Math.round((Number(amount) * 100) / participants.length))}{" "}
-							per person. Any extra paise are shared in group order.
-						</p>
+					{splitMode !== "equal" && (
+						<div className="space-y-3">
+							{participants.map((m) => (
+								<div
+									key={m.id}
+									className="grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-3"
+								>
+									<label
+										className="break-words text-sm"
+										htmlFor={`share-${m.id}`}
+									>
+										{m.name} {splitMode === "exact" ? "(₹)" : "(%)"}
+									</label>
+									<input
+										id={`share-${m.id}`}
+										className="field tabular-nums"
+										inputMode="decimal"
+										placeholder="0.00"
+										value={allocations[m.id] ?? ""}
+										onChange={(e) =>
+											setAllocations({ ...allocations, [m.id]: e.target.value })
+										}
+									/>
+								</div>
+							))}
+							<p className="muted text-xs">
+								{splitMode === "exact"
+									? "Enter each person’s share. Amounts must match the expense total."
+									: "Percentages must total 100%. Extra paise go to the largest fractional shares."}
+							</p>
+						</div>
 					)}
+					{splitMode === "equal" &&
+						Number(amount) > 0 &&
+						participants.length > 0 && (
+							<p className="muted text-xs">
+								About{" "}
+								{money(
+									Math.round((Number(amount) * 100) / participants.length),
+								)}{" "}
+								per person. Any extra paise are shared in group order.
+							</p>
+						)}
 					<button className="primary w-full">Add expense</button>
 				</fieldset>
 				{group.members.length < 2 && (

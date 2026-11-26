@@ -57,10 +57,22 @@ function validate(data) {
 		total += e.amount;
 		if (!Number.isSafeInteger(total)) return false;
 	}
-	if (data.payments !== undefined && !Array.isArray(data.payments)) return false;
+	if (data.payments !== undefined && !Array.isArray(data.payments))
+		return false;
 	const paymentIds = new Set();
 	for (const payment of data.payments || []) {
-		if (!payment || typeof payment.id !== 'string' || !payment.id || paymentIds.has(payment.id) || !ids.has(payment.from) || !ids.has(payment.to) || payment.from === payment.to || !Number.isSafeInteger(payment.amount) || payment.amount <= 0) return false;
+		if (
+			!payment ||
+			typeof payment.id !== "string" ||
+			!payment.id ||
+			paymentIds.has(payment.id) ||
+			!ids.has(payment.from) ||
+			!ids.has(payment.to) ||
+			payment.from === payment.to ||
+			!Number.isSafeInteger(payment.amount) ||
+			payment.amount <= 0
+		)
+			return false;
 		paymentIds.add(payment.id);
 		total += payment.amount;
 		if (!Number.isSafeInteger(total)) return false;
@@ -74,7 +86,11 @@ export function loadGroup(storage) {
 		const data = JSON.parse(raw);
 		if (!validate(data)) throw new Error("Invalid group");
 		return {
-			group: { members: data.members, expenses: data.expenses, ...(data.payments !== undefined ? {payments:data.payments} : {}) },
+			group: {
+				members: data.members,
+				expenses: data.expenses,
+				...(data.payments !== undefined ? { payments: data.payments } : {}),
+			},
 			error: "",
 		};
 	} catch {

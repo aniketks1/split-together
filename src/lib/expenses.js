@@ -1,4 +1,4 @@
-import { splitShares } from './splits.js';
+import { splitShares } from "./splits.js";
 const currency = new Intl.NumberFormat("en-IN", {
 	style: "currency",
 	currency: "INR",
@@ -35,7 +35,10 @@ export function addExpense(group, input) {
 	const amount = parseAmount(input.amount);
 	if (
 		!Number.isSafeInteger(
-			[...group.expenses, ...(group.payments || [])].reduce((sum, e) => sum + e.amount, amount),
+			[...group.expenses, ...(group.payments || [])].reduce(
+				(sum, e) => sum + e.amount,
+				amount,
+			),
 		)
 	)
 		throw new Error("The group total exceeds the supported amount.");
@@ -49,12 +52,24 @@ export function addExpense(group, input) {
 	)
 		throw new Error("Choose at least one valid member to split with.");
 	const participants = group.members.filter((m) => selected.includes(m.id));
-	const splitMode = input.splitMode || 'equal';
-	const shares = splitShares(amount, participants, splitMode, input.allocations);
+	const splitMode = input.splitMode || "equal";
+	const shares = splitShares(
+		amount,
+		participants,
+		splitMode,
+		input.allocations,
+	);
 	return {
 		...group,
 		expenses: [
-			{ id: crypto.randomUUID(), title, amount, payer: input.payer, shares, splitMode },
+			{
+				id: crypto.randomUUID(),
+				title,
+				amount,
+				payer: input.payer,
+				shares,
+				splitMode,
+			},
 			...group.expenses,
 		],
 	};

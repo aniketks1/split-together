@@ -65,7 +65,15 @@ export default function ExpenseList({ group, onChange }) {
 							</div>
 							<div className="mt-3 flex items-end justify-between gap-3">
 								<p className="muted break-words text-xs leading-5">
-									{e.splitMode === 'exact' ? 'Exact amounts' : e.splitMode === 'percentage' ? 'Percentage split' : 'Equal split'}: {Object.entries(e.shares).map(([id, share]) => `${name(id)} ${money(share)}`).join(', ')}
+									{e.splitMode === "exact"
+										? "Exact amounts"
+										: e.splitMode === "percentage"
+											? "Percentage split"
+											: "Equal split"}
+									:{" "}
+									{Object.entries(e.shares)
+										.map(([id, share]) => `${name(id)} ${money(share)}`)
+										.join(", ")}
 								</p>
 								<button
 									className="shrink-0 rounded px-2 py-2 text-xs text-[var(--muted)] hover:text-red-600"

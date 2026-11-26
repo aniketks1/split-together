@@ -8,9 +8,22 @@ export function getBalances(group) {
 			(sum, e) => sum + (e.shares[member.id] || 0),
 			0,
 		);
-		const sent = (group.payments || []).reduce((sum, p) => sum + (p.from === member.id ? p.amount : 0), 0);
-		const received = (group.payments || []).reduce((sum, p) => sum + (p.to === member.id ? p.amount : 0), 0);
-		return { ...member, paid, share, sent, received, net: paid - share + sent - received };
+		const sent = (group.payments || []).reduce(
+			(sum, p) => sum + (p.from === member.id ? p.amount : 0),
+			0,
+		);
+		const received = (group.payments || []).reduce(
+			(sum, p) => sum + (p.to === member.id ? p.amount : 0),
+			0,
+		);
+		return {
+			...member,
+			paid,
+			share,
+			sent,
+			received,
+			net: paid - share + sent - received,
+		};
 	});
 }
 // A settlement component with k nonzero members needs at least k-1 edges.

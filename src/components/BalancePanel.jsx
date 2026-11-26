@@ -1,13 +1,19 @@
 import { useMemo, useState } from "react";
 import { getBalances, settle } from "../lib/balances";
 import { money } from "../lib/expenses";
-import { markSettled, undoPayment } from '../lib/payments';
+import { markSettled, undoPayment } from "../lib/payments";
 export default function BalancePanel({ group, onChange }) {
-	const [error, setError] = useState('');
-	const [status, setStatus] = useState('');
+	const [error, setError] = useState("");
+	const [status, setStatus] = useState("");
 	function record(payment) {
-		try { onChange(markSettled(group, payment)); setError(''); setStatus('Payment recorded. Balances updated.'); }
-		catch (error) { setError(error.message); setStatus(''); }
+		try {
+			onChange(markSettled(group, payment));
+			setError("");
+			setStatus("Payment recorded. Balances updated.");
+		} catch (error) {
+			setError(error.message);
+			setStatus("");
+		}
 	}
 	const balances = useMemo(() => getBalances(group), [group]);
 	const payments = useMemo(() => settle(balances), [balances]);
@@ -50,7 +56,12 @@ export default function BalancePanel({ group, onChange }) {
 									Paid {money(b.paid)} <span aria-hidden="true">·</span> Share{" "}
 									{money(b.share)}
 								</p>
-								{(b.sent > 0 || b.received > 0) && <p className="muted mt-1 text-xs">Settlements: sent {money(b.sent)} · received {money(b.received)}</p>}
+								{(b.sent > 0 || b.received > 0) && (
+									<p className="muted mt-1 text-xs">
+										Settlements: sent {money(b.sent)} · received{" "}
+										{money(b.received)}
+									</p>
+								)}
 							</li>
 						))}
 					</ul>
@@ -64,14 +75,24 @@ export default function BalancePanel({ group, onChange }) {
 					<h2 id="settle-title" className="text-lg font-semibold">
 						Settle up
 					</h2>
-					<span className="eyebrow">{payments.length} {payments.length === 1 ? 'payment' : 'payments'}</span>
+					<span className="eyebrow">
+						{payments.length} {payments.length === 1 ? "payment" : "payments"}
+					</span>
 				</div>
 				<p className="muted mt-1 text-sm">
 					The fewest payments to get everyone even.
 				</p>
-				<p className="muted mt-2 text-xs">Mark a payment only after the money has been transferred.</p>
-				{error && <p role="alert" className="error">{error}</p>}
-				<p role="status" className="mt-2 text-sm text-[var(--accent)]">{status}</p>
+				<p className="muted mt-2 text-xs">
+					Mark a payment only after the money has been transferred.
+				</p>
+				{error && (
+					<p role="alert" className="error">
+						{error}
+					</p>
+				)}
+				<p role="status" className="mt-2 text-sm text-[var(--accent)]">
+					{status}
+				</p>
 				{!payments.length ? (
 					<div className="py-7">
 						<p className="font-medium">
@@ -102,12 +123,48 @@ export default function BalancePanel({ group, onChange }) {
 								<p className="mt-1 text-xl font-semibold tabular-nums text-[var(--accent)]">
 									{money(p.amount)}
 								</p>
-								<button className="secondary mt-3 w-full" onClick={() => record(p)} aria-label={`Mark ${name(p.from)} to ${name(p.to)} as settled`}>Mark as settled</button>
+								<button
+									className="secondary mt-3 w-full"
+									onClick={() => record(p)}
+									aria-label={`Mark ${name(p.from)} to ${name(p.to)} as settled`}
+								>
+									Mark as settled
+								</button>
 							</li>
 						))}
 					</ol>
 				)}
-				{group.payments?.length > 0 && <div className="mt-5 border-t border-[var(--line)] pt-4"><h3 className="text-sm font-semibold">Recorded payments</h3><ul className="mt-2 divide-y divide-[var(--line)]">{group.payments.map(p => <li key={p.id} className="flex items-start justify-between gap-3 py-3"><p className="min-w-0 break-words text-sm leading-6">{name(p.from)} paid {name(p.to)}<span className="block font-medium tabular-nums">{money(p.amount)}</span></p><button className="secondary shrink-0" aria-label={`Undo payment from ${name(p.from)} to ${name(p.to)}`} onClick={() => {onChange(undoPayment(group,p.id));setError('');setStatus('Payment undone. Balances updated.');}}>Undo</button></li>)}</ul></div>}
+				{group.payments?.length > 0 && (
+					<div className="mt-5 border-t border-[var(--line)] pt-4">
+						<h3 className="text-sm font-semibold">Recorded payments</h3>
+						<ul className="mt-2 divide-y divide-[var(--line)]">
+							{group.payments.map((p) => (
+								<li
+									key={p.id}
+									className="flex items-start justify-between gap-3 py-3"
+								>
+									<p className="min-w-0 break-words text-sm leading-6">
+										{name(p.from)} paid {name(p.to)}
+										<span className="block font-medium tabular-nums">
+											{money(p.amount)}
+										</span>
+									</p>
+									<button
+										className="secondary shrink-0"
+										aria-label={`Undo payment from ${name(p.from)} to ${name(p.to)}`}
+										onClick={() => {
+											onChange(undoPayment(group, p.id));
+											setError("");
+											setStatus("Payment undone. Balances updated.");
+										}}
+									>
+										Undo
+									</button>
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
 			</section>
 		</div>
 	);
