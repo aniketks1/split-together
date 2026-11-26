@@ -25,16 +25,12 @@ npm run dev
 ## Checks
 
 ```sh
-npm test
 npm run lint
 npm run build
-npm run test:browser
 npm run format:check
 ```
 
 Run `npm run format` to format the project with Prettier. The shared configuration uses tabs, double quotes, and semicolons. Generated output, dependencies, lockfiles, and the docs folder are excluded.
-
-Browser tests use Microsoft Edge via Playwright. Install Edge or change `channel` in `playwright.config.js` to an installed browser. Browser tests exercise the SRS example, persistence, theme switching, filtering, deletion, reset, and mobile overflow.
 
 ## Calculation rules
 
