@@ -89,15 +89,16 @@ export function loadGroup(storage) {
 			group: {
 				members: data.members,
 				expenses: data.expenses,
-				...(data.payments !== undefined ? { payments: data.payments } : {}),
+				...(data.payments !== undefined
+					? { payments: data.payments }
+					: {}),
 			},
 			error: "",
 		};
 	} catch {
 		return {
 			group: emptyGroup(),
-			error:
-				"Saved group data could not be read. Start a new group or reset to continue.",
+			error: "Saved group data could not be read. Start a new group or reset to continue.",
 		};
 	}
 }

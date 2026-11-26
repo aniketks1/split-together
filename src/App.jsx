@@ -63,7 +63,9 @@ export default function App() {
 				</a>
 				<button
 					className="secondary"
-					onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+					onClick={() =>
+						setTheme(theme === "dark" ? "light" : "dark")
+					}
 					aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
 				>
 					{theme === "dark" ? "Light" : "Dark"} mode
@@ -72,7 +74,10 @@ export default function App() {
 			<main id="main" className="pt-10 sm:pt-14">
 				<div className="flex items-center justify-between gap-3">
 					<p className="eyebrow">The group ledger</p>
-					<button className="secondary" onClick={() => setResetOpen(true)}>
+					<button
+						className="secondary"
+						onClick={() => setResetOpen(true)}
+					>
 						Reset group
 					</button>
 				</div>
@@ -88,12 +93,18 @@ export default function App() {
 					Good times. Fair shares.
 				</h1>
 				<p className="muted mt-3 max-w-lg text-sm leading-6">
-					Keep shared expenses in one place, and know exactly who owes what.
+					Keep shared expenses in one place, and know exactly who owes
+					what.
 				</p>
 				<div className="mt-8 border-y border-(--line) py-5">
 					<p className="eyebrow">Total shared spending</p>
 					<p className="mt-2 text-3xl font-semibold tabular-nums">
-						{money(group.expenses.reduce((sum, e) => sum + e.amount, 0))}
+						{money(
+							group.expenses.reduce(
+								(sum, e) => sum + e.amount,
+								0,
+							),
+						)}
 					</p>
 				</div>
 				<MemberPanel
@@ -123,7 +134,10 @@ export default function App() {
 					: "Saved on this browser. Your group stays with you."}
 			</footer>
 			{resetOpen && (
-				<ResetGroup onReset={resetGroup} onClose={() => setResetOpen(false)} />
+				<ResetGroup
+					onReset={resetGroup}
+					onClose={() => setResetOpen(false)}
+				/>
 			)}
 		</div>
 	);

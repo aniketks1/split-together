@@ -20,7 +20,9 @@ export function money(value) {
 export function parseAmount(raw) {
 	const text = String(raw).trim();
 	if (!/^\d+(\.\d{1,2})?$/.test(text))
-		throw new Error("Enter a positive amount with at most 2 decimal places.");
+		throw new Error(
+			"Enter a positive amount with at most 2 decimal places.",
+		);
 	const [rupees, paise = ""] = text.split(".");
 	const amount = Number(rupees) * 100 + Number(paise.padEnd(2, "0"));
 	if (!Number.isSafeInteger(amount) || amount <= 0)

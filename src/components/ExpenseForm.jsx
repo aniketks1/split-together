@@ -121,16 +121,18 @@ export default function ExpenseForm({ group, onChange }) {
 							{group.members.map((m) => (
 								<label
 									key={m.id}
-									className="flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-[var(--line)] px-3 py-2 text-sm"
+									className="flex max-w-full cursor-pointer items-center gap-2 rounded-lg border border-(--line) px-3 py-2 text-sm"
 								>
 									<input
-										className="size-4 accent-[var(--accent)]"
+										className="size-4 accent-(--accent)"
 										type="checkbox"
 										checked={!excluded.includes(m.id)}
 										onChange={(e) =>
 											setExcluded(
 												e.target.checked
-													? excluded.filter((id) => id !== m.id)
+													? excluded.filter(
+															(id) => id !== m.id,
+														)
 													: [...excluded, m.id],
 											)
 										}
@@ -148,10 +150,11 @@ export default function ExpenseForm({ group, onChange }) {
 									className="grid grid-cols-[minmax(0,1fr)_7rem] items-center gap-3"
 								>
 									<label
-										className="break-words text-sm"
+										className="wrap-break-word text-sm"
 										htmlFor={`share-${m.id}`}
 									>
-										{m.name} {splitMode === "exact" ? "(₹)" : "(%)"}
+										{m.name}{" "}
+										{splitMode === "exact" ? "(₹)" : "(%)"}
 									</label>
 									<input
 										id={`share-${m.id}`}
@@ -160,7 +163,10 @@ export default function ExpenseForm({ group, onChange }) {
 										placeholder="0.00"
 										value={allocations[m.id] ?? ""}
 										onChange={(e) =>
-											setAllocations({ ...allocations, [m.id]: e.target.value })
+											setAllocations({
+												...allocations,
+												[m.id]: e.target.value,
+											})
 										}
 									/>
 								</div>
@@ -178,9 +184,13 @@ export default function ExpenseForm({ group, onChange }) {
 							<p className="muted text-xs">
 								About{" "}
 								{money(
-									Math.round((Number(amount) * 100) / participants.length),
+									Math.round(
+										(Number(amount) * 100) /
+											participants.length,
+									),
 								)}{" "}
-								per person. Any extra paise are shared in group order.
+								per person. Any extra paise are shared in group
+								order.
 							</p>
 						)}
 					<button className="primary w-full">Add expense</button>
@@ -195,7 +205,7 @@ export default function ExpenseForm({ group, onChange }) {
 						{error}
 					</p>
 				)}
-				<p className="text-sm text-[var(--accent)]" role="status">
+				<p className="text-sm text-(--accent)" role="status">
 					{status}
 				</p>
 			</form>

@@ -29,7 +29,9 @@ export function splitShares(
 	const total = values.reduce((sum, value) => sum + value, 0n);
 	if (mode === "exact") {
 		if (total !== BigInt(amount))
-			throw new Error("Individual amounts must add up to the expense total.");
+			throw new Error(
+				"Individual amounts must add up to the expense total.",
+			);
 		return Object.fromEntries(
 			participants.map((m, i) => [m.id, Number(values[i])]),
 		);

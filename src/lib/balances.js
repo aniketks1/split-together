@@ -42,7 +42,11 @@ export function settle(balances) {
 		if (memo.has(mask)) return memo.get(mask);
 		let best = [mask];
 		const first = mask & -mask;
-		for (let subset = (mask - 1) & mask; subset; subset = (subset - 1) & mask) {
+		for (
+			let subset = (mask - 1) & mask;
+			subset;
+			subset = (subset - 1) & mask
+		) {
 			if (!(subset & first) || sums[subset] !== 0) continue;
 			const candidate = [subset, ...partition(mask ^ subset)];
 			if (candidate.length > best.length) best = candidate;

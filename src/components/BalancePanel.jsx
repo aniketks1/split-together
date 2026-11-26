@@ -30,16 +30,16 @@ export default function BalancePanel({ group, onChange }) {
 						Add your group to see balances here.
 					</p>
 				) : (
-					<ul className="mt-4 divide-y divide-[var(--line)]">
+					<ul className="mt-4 divide-y divide-(--line)">
 						{balances.map((b) => (
 							<li key={b.id} className="py-4">
 								<div className="flex items-start justify-between gap-3">
-									<span className="min-w-0 break-words font-medium">
+									<span className="min-w-0 wrap-break-word font-medium">
 										{b.name}
 									</span>
 									<div className="shrink-0 text-right">
 										<span
-											className={`font-semibold tabular-nums ${b.net > 0 ? "text-[var(--accent)]" : ""}`}
+											className={`font-semibold tabular-nums ${b.net > 0 ? "text-(--accent)" : ""}`}
 										>
 											{money(Math.abs(b.net))}
 										</span>
@@ -53,13 +53,14 @@ export default function BalancePanel({ group, onChange }) {
 									</div>
 								</div>
 								<p className="muted mt-2 text-xs tabular-nums">
-									Paid {money(b.paid)} <span aria-hidden="true">·</span> Share{" "}
+									Paid {money(b.paid)}{" "}
+									<span aria-hidden="true">·</span> Share{" "}
 									{money(b.share)}
 								</p>
 								{(b.sent > 0 || b.received > 0) && (
 									<p className="muted mt-1 text-xs">
-										Settlements: sent {money(b.sent)} · received{" "}
-										{money(b.received)}
+										Settlements: sent {money(b.sent)} ·
+										received {money(b.received)}
 									</p>
 								)}
 							</li>
@@ -68,7 +69,7 @@ export default function BalancePanel({ group, onChange }) {
 				)}
 			</section>
 			<section
-				className="panel !border-[var(--accent)]"
+				className="panel border-(--accent)!"
 				aria-labelledby="settle-title"
 			>
 				<div className="flex items-baseline justify-between gap-3">
@@ -76,7 +77,8 @@ export default function BalancePanel({ group, onChange }) {
 						Settle up
 					</h2>
 					<span className="eyebrow">
-						{payments.length} {payments.length === 1 ? "payment" : "payments"}
+						{payments.length}{" "}
+						{payments.length === 1 ? "payment" : "payments"}
 					</span>
 				</div>
 				<p className="muted mt-1 text-sm">
@@ -90,7 +92,7 @@ export default function BalancePanel({ group, onChange }) {
 						{error}
 					</p>
 				)}
-				<p role="status" className="mt-2 text-sm text-[var(--accent)]">
+				<p role="status" className="mt-2 text-sm text-(--accent)">
 					{status}
 				</p>
 				{!payments.length ? (
@@ -111,16 +113,16 @@ export default function BalancePanel({ group, onChange }) {
 						{payments.map((p, i) => (
 							<li
 								key={`${p.from}-${p.to}`}
-								className="rounded-xl bg-[var(--page)] p-4"
+								className="rounded-xl bg-(--page) p-4"
 							>
-								<p className="break-words text-sm leading-6">
+								<p className="wrap-break-word text-sm leading-6">
 									<span className="muted mr-2 text-xs">
 										{String(i + 1).padStart(2, "0")}
 									</span>
 									<strong>{name(p.from)}</strong> pays{" "}
 									<strong>{name(p.to)}</strong>
 								</p>
-								<p className="mt-1 text-xl font-semibold tabular-nums text-[var(--accent)]">
+								<p className="mt-1 text-xl font-semibold tabular-nums text-(--accent)">
 									{money(p.amount)}
 								</p>
 								<button
@@ -135,15 +137,17 @@ export default function BalancePanel({ group, onChange }) {
 					</ol>
 				)}
 				{group.payments?.length > 0 && (
-					<div className="mt-5 border-t border-[var(--line)] pt-4">
-						<h3 className="text-sm font-semibold">Recorded payments</h3>
-						<ul className="mt-2 divide-y divide-[var(--line)]">
+					<div className="mt-5 border-t border-(--line) pt-4">
+						<h3 className="text-sm font-semibold">
+							Recorded payments
+						</h3>
+						<ul className="mt-2 divide-y divide-(--line)">
 							{group.payments.map((p) => (
 								<li
 									key={p.id}
 									className="flex items-start justify-between gap-3 py-3"
 								>
-									<p className="min-w-0 break-words text-sm leading-6">
+									<p className="min-w-0 wrap-break-word text-sm leading-6">
 										{name(p.from)} paid {name(p.to)}
 										<span className="block font-medium tabular-nums">
 											{money(p.amount)}
@@ -155,7 +159,9 @@ export default function BalancePanel({ group, onChange }) {
 										onClick={() => {
 											onChange(undoPayment(group, p.id));
 											setError("");
-											setStatus("Payment undone. Balances updated.");
+											setStatus(
+												"Payment undone. Balances updated.",
+											);
 										}}
 									>
 										Undo

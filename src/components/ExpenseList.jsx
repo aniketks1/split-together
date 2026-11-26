@@ -2,7 +2,9 @@ import { useState } from "react";
 import { deleteExpense, money } from "../lib/expenses";
 export default function ExpenseList({ group, onChange }) {
 	const [filter, setFilter] = useState("");
-	const activeFilter = group.members.some((m) => m.id === filter) ? filter : "";
+	const activeFilter = group.members.some((m) => m.id === filter)
+		? filter
+		: "";
 	const name = (id) => group.members.find((m) => m.id === id)?.name;
 	const expenses = group.expenses.filter(
 		(e) =>
@@ -21,7 +23,7 @@ export default function ExpenseList({ group, onChange }) {
 				</h2>
 				{group.members.length > 0 && (
 					<select
-						className="field !w-auto max-w-full"
+						className="field w-auto! max-w-full"
 						aria-label="Filter expenses by member"
 						value={activeFilter}
 						onChange={(e) => setFilter(e.target.value)}
@@ -49,13 +51,15 @@ export default function ExpenseList({ group, onChange }) {
 					</p>
 				</div>
 			) : (
-				<ul className="mt-4 divide-y divide-[var(--line)]">
+				<ul className="mt-4 divide-y divide-(--line)">
 					{expenses.map((e) => (
 						<li key={e.id} className="py-4">
 							<div className="flex items-start justify-between gap-3">
 								<div className="min-w-0">
-									<h3 className="break-words font-medium">{e.title}</h3>
-									<p className="muted mt-1 break-words text-xs">
+									<h3 className="wrap-break-word font-medium">
+										{e.title}
+									</h3>
+									<p className="muted mt-1 wrap-break-word text-xs">
 										Paid by {name(e.payer)}
 									</p>
 								</div>
@@ -64,7 +68,7 @@ export default function ExpenseList({ group, onChange }) {
 								</span>
 							</div>
 							<div className="mt-3 flex items-end justify-between gap-3">
-								<p className="muted break-words text-xs leading-5">
+								<p className="muted wrap-break-word text-xs leading-5">
 									{e.splitMode === "exact"
 										? "Exact amounts"
 										: e.splitMode === "percentage"
@@ -72,13 +76,18 @@ export default function ExpenseList({ group, onChange }) {
 											: "Equal split"}
 									:{" "}
 									{Object.entries(e.shares)
-										.map(([id, share]) => `${name(id)} ${money(share)}`)
+										.map(
+											([id, share]) =>
+												`${name(id)} ${money(share)}`,
+										)
 										.join(", ")}
 								</p>
 								<button
-									className="shrink-0 rounded px-2 py-2 text-xs text-[var(--muted)] hover:text-red-600"
+									className="shrink-0 rounded px-2 py-2 text-xs text-(--muted) hover:text-red-600"
 									aria-label={`Delete ${e.title}`}
-									onClick={() => onChange(deleteExpense(group, e.id))}
+									onClick={() =>
+										onChange(deleteExpense(group, e.id))
+									}
 								>
 									Delete
 								</button>
