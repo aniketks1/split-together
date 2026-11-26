@@ -1,0 +1,29 @@
+import { useEffect, useState } from 'react'
+import { initialTheme } from './lib/theme'
+
+function readTheme() {
+  let saved
+  try { saved = localStorage.getItem('expense-theme') } catch { /* Theme remains usable without storage. */ }
+  return initialTheme(saved, window.matchMedia('(prefers-color-scheme: dark)').matches)
+}
+
+export default function App() {
+  const [theme, setTheme] = useState(readTheme)
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark')
+    try { localStorage.setItem('expense-theme', theme) } catch { /* Preference lasts for this session. */ }
+  }, [theme])
+  return <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8">
+    <header className="flex items-center justify-between border-b border-[var(--line)] py-6">
+      <a href="#main" className="flex items-center gap-3 font-semibold tracking-tight"><span aria-hidden="true" className="grid size-9 place-items-center rounded-lg bg-[var(--accent)] text-xl text-[var(--page)]">÷</span> Split together</a>
+      <button className="secondary" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? 'Light' : 'Dark'} mode</button>
+    </header>
+    <main id="main" className="pt-10 sm:pt-14">
+      <p className="eyebrow">The group ledger</p>
+      <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Good times. Fair shares.</h1>
+      <p className="muted mt-3 max-w-lg text-sm leading-6">Keep shared expenses in one place, and know exactly who owes what.</p>
+      <section className="panel mt-8"><h2 className="text-lg font-semibold">Your group</h2><p className="muted mt-2 text-sm">Start with the people sharing the bill.</p></section>
+    </main>
+    <footer className="muted mt-10 text-xs">Made for the things you share.</footer>
+  </div>
+}
